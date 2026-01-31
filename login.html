@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Online Crime Reporting System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script>
+        // Auto-fill last registered user details
+        window.onload = function () {
+            let lastUser = JSON.parse(localStorage.getItem("lastUser"));
+            if (lastUser) {
+                document.getElementById("email").value = lastUser.email;
+                document.getElementById("phone").value = lastUser.phone;
+            }
+        };
+
+        function loginUser(event) {
+            event.preventDefault(); // Prevent form submission
+
+            // Get input values
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let password = document.getElementById("password").value;
+
+            // Retrieve user data
+            let userData = JSON.parse(localStorage.getItem(email));
+
+            if (!userData || userData.phone !== phone || userData.password !== password) {
+                alert("Invalid login details. Please try again.");
+                return;
+            }
+
+            // Redirect user based on role
+            switch (userData.role) {
+                case "citizen":
+                    window.location.href = "user dashboard.html";
+                    break;
+                case "officer":
+                    window.location.href = "police dashboard.html";
+                    break;
+                case "admin":
+                    window.location.href = "admin dashboard.html";
+                    break;
+                default:
+                    alert("Invalid role. Please contact support.");
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-image: url('MEDIA/6.jpeg');
+            background-size: cover;
+            background-position: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        input, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        a {
+            display: block;
+            margin-top: 10px;
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            color: #e7dcdc;
+            background: #333;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 100;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Login</h2>
+        <form onsubmit="loginUser(event)">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="text" id="phone" placeholder="Phone Number" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+    
+        <a href="sign_up.html">Don't have an account? Sign up</a>
+        <a href="forgot-password.html">Forgot Password?</a>
+    </div>
+    <!-- Footer -->
+  <footer>
+    <p>© 2025 Online Crime Reporting System. All rights reserved.</p>
+  </footer>
+</body>
+</html>

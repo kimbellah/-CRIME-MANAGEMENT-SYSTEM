@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications - User Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Base styles */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .notifications {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .notification {
+            background-color: #ffffff;
+            padding: 20px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .notification:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        .notification h2 {
+            margin-top: 0;
+            color: #34495e;
+            font-size: 1.2rem;
+        }
+
+        .notification p {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .notification .date {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            background-color: #ecf0f1;
+            font-size: 0.9rem;
+            color: #777;
+            border-top: 1px solid #ddd;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+
+            .notification {
+                padding: 15px;
+            }
+
+            .notification h2 {
+                font-size: 1.1rem;
+            }
+
+            .notification p {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📢 Notifications</h1>
+        </header>
+    
+        <section class="notifications" id="notifications-list">
+            <!-- Example notification list -->
+            <div class="notification">✅ Your report has been successfully submitted.</div>
+            <div class="notification">👮 CaseID <strong>CASE01234</strong> has been assigned to Officer Kiprotich.</div>
+            <div class="notification">📁 Your case has been closed. Thank you for using our service.</div>
+            <div class="notification">🔔 New updates available for CaseID <strong>CASE09876</strong>.</div>
+        
+        </section>
+    </div>
+    
+
+        <footer>
+            <p>© 2025 Online Crime Reporting System. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // WebSocket notification handler (placeholder)
+        const socket = new WebSocket(`ws://${window.location.host}/ws/notifications/`);
+
+        socket.onmessage = function(e) {
+            const data = JSON.parse(e.data);
+            const notification = data['notification'];
+
+            const notificationElement = document.createElement('div');
+            notificationElement.classList.add('notification');
+            notificationElement.innerHTML = `
+                <h2>${notification.title}</h2>
+                <p>${notification.message}</p>
+                <span class="date">Just now</span>
+            `;
+            document.getElementById('notifications-list').prepend(notificationElement);
+        };
+
+        socket.onclose = function(e) {
+            console.error('Notification WebSocket closed unexpectedly');
+        };
+    </script>
+</body>
+</html>

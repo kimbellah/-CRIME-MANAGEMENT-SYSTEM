@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+  <h3><i class="bi bi-file-earmark-text"></i> Crime Report Details</h3>
+  
+  <div class="card mt-3">
+    <div class="card-body">
+      
+      <!-- OB Number and Crime Type -->
+      <p><strong>OB Number:</strong> {{ report.ob_number }} <i class="bi bi-file-earmark-earmark"></i></p>
+      <p><strong>Crime Type:</strong> {{ report.crime_type }} <i class="bi bi-person-badge"></i></p>
+
+      <!-- Description -->
+      <div class="mt-3">
+        <button class="btn btn-info" data-bs-toggle="collapse" data-bs-target="#description" aria-expanded="false" aria-controls="description">
+          <i class="bi bi-chevron-down"></i> View Description
+        </button>
+        <div class="collapse mt-2" id="description">
+          <p>{{ report.description }}</p>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="mt-3">
+        <button class="btn btn-info" data-bs-toggle="collapse" data-bs-target="#location" aria-expanded="false" aria-controls="location">
+          <i class="bi bi-chevron-down"></i> View Location
+        </button>
+        <div class="collapse mt-2" id="location">
+          <p><strong>Location:</strong> {{ report.location }}</p>
+        </div>
+      </div>
+
+      <!-- Status Progress Bar -->
+      <div class="mt-4">
+        <strong>Status:</strong>
+        <div class="progress">
+          <div class="progress-bar" role="progressbar" style="width: {{ report.status|percent }}" aria-valuenow="{{ report.status }}" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <p>{{ report.status }}</p>
+      </div>
+      
+      <!-- Submitted Date -->
+      <p><strong>Submitted On:</strong> {{ report.created_at|date:"M d, Y H:i" }} <i class="bi bi-calendar-check"></i></p>
+      
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <a href="{user dashboard' %}" class="btn btn-secondary mt-3"><i class="bi bi-arrow-left-circle"></i> Back to Dashboard</a>
+</div>
+{% endblock %}

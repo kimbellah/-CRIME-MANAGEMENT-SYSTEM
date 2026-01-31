@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Online Crime Reporting System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script>
+        function registerUser(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            // Get input values
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let password = document.getElementById("password").value;
+            let role = document.getElementById("role").value;
+
+            // Check if user already exists
+            if (localStorage.getItem(email) || localStorage.getItem(phone)) {
+                alert("User already exists! Please log in.");
+                window.location.href = "login.html";
+                return;
+            }
+
+            // Save user data in localStorage (for testing)
+            let userData = { name, email, phone, password, role };
+            localStorage.setItem(email, JSON.stringify(userData));
+
+            // Store latest login details for auto-fill
+            localStorage.setItem("lastUser", JSON.stringify({ email, phone }));
+
+            // Redirect to login page
+            alert("Registration successful! You can now log in.");
+            window.location.href = "login.html";
+        }
+    </script>
+    <style>
+        body {
+            background-image: url('MEDIA/6.jpeg');
+            background-size: cover;
+            background-position: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .signup-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        input, select, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        a {
+            display: block;
+            margin-top: 10px;
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="signup-container">
+        <h2>Sign Up</h2>
+        <form onsubmit="registerUser(event)">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="text" id="phone" placeholder="Phone Number (Kenya)" pattern="^\+254\d{9}$" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <select id="role" required>
+                <option value="">Select Role</option>
+                <option value="citizen">Citizen</option>
+                <option value="officer">Officer</option>
+                <option value="admin">Admin</option>
+            </select>
+            <button type="submit">Register</button>
+        </form>
+        <a href="login.html">Already have an account? Log in</a>
+    </div>
+
+</body>
+</html>

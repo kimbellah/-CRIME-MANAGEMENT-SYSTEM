@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <title>Case Details</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+        }
+
+        /* Case Details Section */
+        .case-details {
+            margin: 20px;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        td {
+            background-color: #fafafa;
+        }
+
+        /* Alternate Row Styling */
+        tr:nth-child(even) td {
+            background-color: #f9f9f9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            margin-top: 20%;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        /* Responsiveness */
+        @media screen and (max-width: 768px) {
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Case Details</h1>
+    </header>
+
+    <section class="case-details">
+        <table>
+            <thead>
+                <tr>
+                    <th>Case ID</th>
+                    <th>OB Number</th>
+                    <th>Title</th>
+                    <th>Officer Assigned</th>
+                    <th>Date Reported</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>CASE001</td>
+                    <td>0B22/11/04/2025</td>
+                    <td>Assault</td>
+                    <td>Officer Claudia Barasa</td>
+                    <td>10/04/2025 11.56 am</td>
+                    <td>Under Investigation</td>
+                    <td>The case is currently under invesatigation with one witness ready to co-operate and one suspect on the loose.The Victim is a 13 year old currently in hospital undergoing medical treatment.</td>
+                </tr>
+                <tr>
+                    <td colspan="7">No cases available.</td>
+                </tr>
+              
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>© 2025 Online Crime Reporting System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

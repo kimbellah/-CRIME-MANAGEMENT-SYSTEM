@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Closed Crime Cases - Online Crime Reporting System</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #0e1e40;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #122b58;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 2rem;
+            gap: 2rem;
+        }
+
+        .card {
+            flex: 1 1 300px;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #0e1e40;
+        }
+
+        .case-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .case-list li {
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+
+        .case-list li strong {
+            color: #0e1e40;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #5cb85c; /* Green for closed status */
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+            background-color: #0e1e40;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Closed Crime Cases</h1>
+    </header>
+
+    <nav>
+        <a href="user dashboard.html">Home</a>
+        <a href="all-reports.html">My Reports</a>
+        <a href="pending-cases.html">Pending Cases</a>
+        <a href="investigating-cases.html">Investigating Cases</a>
+        <a href="closed-cases.html">Closed Cases</a>
+        <a href="index.html">Logout</a>
+    </nav>
+
+    <div class="container">
+        <!-- Closed Cases List -->
+        <div class="card">
+            <h2>Closed Crime Cases</h2>
+
+            <!-- Sample Closed Cases Data -->
+            <ul class="case-list">
+                <li>
+                    <strong>Vandalism</strong><br>
+                    Description: A public monument was vandalized with graffiti.<br>
+                    Location: Kitale City Square<br>
+                    OB Number: OB10012<br>
+                    Status: <span class="status">Closed</span>
+                </li>
+                <li>
+                    <strong>Theft</strong><br>
+                    Description: Stolen vehicle was recovered, and the perpetrator was arrested.<br>
+                    Location: Kitale Main Road<br>
+                    OB Number: OB10014<br>
+                    Status: <span class="status">Closed</span>
+                </li>
+                <li>
+                    <strong>Burglary</strong><br>
+                    Description: Thieves broke into a residence and stole electronics.<br>
+                    Location: Kitale Residential Area<br>
+                    OB Number: OB10017<br>
+                    Status: <span class="status">Closed</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Online Crime Reporting System. All rights reserved.
+    </footer>
+</body>
+</html>

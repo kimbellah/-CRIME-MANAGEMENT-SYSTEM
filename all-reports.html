@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Reports - Online Crime Reporting System</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #0e1e40;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #122b58;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 2rem;
+            gap: 2rem;
+        }
+
+        .card {
+            flex: 1 1 300px;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #0e1e40;
+        }
+
+        .report-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .report-list li {
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+
+        .report-list li strong {
+            color: #0e1e40;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #5cb85c; /* Green for successful status */
+        }
+
+        .status.pending {
+            color: #f0ad4e; /* Yellow for pending status */
+        }
+
+        .status.closed {
+            color: #d9534f; /* Red for closed status */
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+            background-color: #0e1e40;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Crime Reports</h1>
+    </header>
+
+    <nav>
+        <a href="user dashboard.html">Home</a>
+        <a href="all-reports.html">My Reports</a>
+        <a href="index.html">Logout</a>
+    </nav>
+
+    <div class="container">
+        <!-- Reports List -->
+        <div class="card">
+            <h2>Your Submitted Reports</h2>
+
+            <!-- Sample Reports Data -->
+            <ul class="report-list">
+                <li>
+                    <strong>Robbery</strong><br>
+                    Description: A group of armed men attacked a store and stole cash and goods.<br>
+                    Location: Kitale Town, Main Street<br>
+                    OB Number: OB12345<br>
+                    Status: <span class="status pending">Pending</span>
+                </li>
+                <li>
+                    <strong>Theft</strong><br>
+                    Description: A phone was stolen from a public bus during rush hour.<br>
+                    Location: Kitale Bus Station<br>
+                    OB Number: OB12346<br>
+                    Status: <span class="status closed">Closed</span>
+                </li>
+                <li>
+                    <strong>Assault</strong><br>
+                    Description: A man was attacked by a group of people during a public demonstration.<br>
+                    Location: Kitale Central Park<br>
+                    OB Number: OB12347<br>
+                    Status: <span class="status active">Active</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Online Crime Reporting System. All rights reserved.
+    </footer>
+</body>
+</html>

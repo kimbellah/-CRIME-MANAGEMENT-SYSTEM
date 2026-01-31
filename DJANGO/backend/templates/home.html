@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Crime Reporting System{% endblock %}
+
+{% block content %}
+<div class="container text-center">
+    <h1 class="mt-4">Welcome to the Online Crime Reporting System</h1>
+    <p class="lead">Report crimes securely and track case progress.</p>
+
+    {% if user.is_authenticated %}
+        <p>Hello, <strong>{{ user.username }}</strong>! You are logged in as a <strong>{{ user.get_role_display }}</strong>.</p>
+        <a href="{% url 'crime_reports_list' %}" class="btn btn-primary">View Reports</a>
+    {% else %}
+        <p>Please <a href=login.html>log in</a> or <a href="{% url 'signup' %}">signup</a> to report crimes.</p>
+    {% endif %}
+    
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Track Your Cases</h5>
+                    <p class="card-text">Monitor the progress of your reported cases.</p>
+                    <a href="{% url 'case_list' %}" class="btn btn-secondary">View Cases</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Get Notifications</h5>
+                    <p class="card-text">Stay updated with real-time case notifications.</p>
+                    <a href="{% url 'notification_list' %}" class="btn btn-info">View Notifications</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About | Online Crime Reporting System</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <style>
+        /* Reset basic styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom right, #d9f0ff, #f0f9ff);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: #007acc;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .tagline {
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 60px;
+            margin-bottom: 1rem;
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #007acc;
+        }
+
+        .card p, .card ul {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .card ul {
+            list-style: disc;
+            padding-left: 1.2rem;
+            text-align: left;
+        }
+
+        .footer {
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>About the Online Crime Reporting System</h1>
+        <p class="tagline">Empowering Citizens | Enhancing Justice | Enabling Accountability</p>
+    </header>
+
+    <main class="main-content">
+        <section class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/189/189661.png" alt="Mission Icon">
+            <h2>Our Mission</h2>
+            <p>
+                To provide a secure and accessible platform for citizens to report crimes, ensuring fast response and transparency.
+            </p>
+        </section>
+
+        <section class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3659/3659734.png" alt="Vision Icon">
+            <h2>Our Vision</h2>
+            <p>
+                To build a trusted digital bridge between the public and law enforcement through innovation and technology.
+            </p>
+        </section>
+
+        <section class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/906/906175.png" alt="Features Icon">
+            <h2>Key Features</h2>
+            <ul>
+                <li>Secure crime reporting</li>
+                <li>Email & SMS notifications</li>
+                <li>Role-based dashboards</li>
+                <li>Case tracking & OB numbers</li>
+                <li>Data analytics & case statistics</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        © 2025 Online Crime Reporting System. All rights reserved.
+    </footer>
+</body>
+</html>

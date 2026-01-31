@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Police Officer Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      background-color: #f4f4f4;
+    }
+
+    .sidebar {
+      width: 230px;
+      background: #2c3e50;
+      color: #fff;
+      height: 100vh;
+      padding: 20px;
+      position: fixed;
+    }
+
+    .sidebar h2 {
+      font-size: 22px;
+      margin-top: 0;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ecf0f1;
+      padding: 12px;
+      margin-bottom: 6px;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .sidebar a:hover {
+      background: #34495e;
+    }
+
+    .main {
+      margin-left: 250px;
+      padding: 30px;
+      width: 100%;
+    }
+
+    .dashboard-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      flex: 1;
+      min-width: 180px;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    .case-table, .chart-container, .timeline, .profile-section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    th {
+      background: #ecf0f1;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    .timeline ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .timeline li {
+      margin-bottom: 12px;
+      border-left: 3px solid #007bff;
+      padding-left: 15px;
+      position: relative;
+    }
+
+    .timeline li::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      background: #007bff;
+      border-radius: 50%;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    canvas {
+      max-width: 100%;
+    }
+
+    input, select {
+      padding: 10px;
+      margin: 8px 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .logout {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .filter {
+      margin-bottom: 15px;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 10px;
+      color: #e7dcdc;
+      background: #333;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      z-index: 100;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>👮 Officer Panel</h2>
+    <a onclick="showDashboard()"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a onclick="showAssignedCases()"><i class="fas fa-clipboard-check"></i> Assigned Cases</a>
+    <a onclick="showAllCases()"><i class="fas fa-folder-open"></i> All Cases</a>
+    <a onclick="showCaseTimeline()"><i class="fas fa-stream"></i> Case Timeline</a>
+    <a onclick="showReports()"><i class="fas fa-chart-pie"></i> Reports & Stats</a>
+    <a onclick="showNotifications()"><i class="fas fa-bell"></i> Notifications</a>
+    <a onclick="showProfile()"><i class="fas fa-user"></i> My Profile</a>
+    <a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+
+  <div class="main">
+    <div id="dashboardOverview">
+      <h1>Dashboard Overview</h1>
+      <div class="dashboard-cards">
+        <div class="card">Total Cases: 120</div>
+        <div class="card">Assigned Cases: 45</div>
+        <div class="card">Under Investigation: 30</div>
+        <div class="card">Closed: 15</div>
+        <div class="card">Notifications: 4</div>
+      </div>
+    </div>
+
+    <div id="assignedCasesSection" style="display: none;">
+      <h2>Assigned Cases</h2>
+      <div class="case-table">
+        <table>
+          <thead>
+            <tr><th>Case ID</th><th>Title</th><th>Status</th><th>Officer Assigned</th><th>Update</th><th>Close</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>001</td><td>Robbery</td><td>In Progress</td><td>Officer Trevor</td><td><button class="btn">Update</button></td><td><button class="btn">Close</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="allCasesSection" style="display: none;">
+      <h2>All Reported Cases</h2>
+      <div class="case-table">
+        <table>
+          <thead>
+          <tr><th>Case ID</th><th>Title</th><th>Status</th><th>Assigned Officer</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CR001</td><td>Robbery</td><td>In Progress</td><td>Officer Trevor</td></tr>
+            <tr><td>CR002</td><td>Burglary</td><td>Closed</td><td>Officer Joe</td></tr>
+            <tr><td>CR003</td><td>Assault</td><td>Pending</td><td>Officer Shakib</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="caseTimelineSection" style="display: none;">
+      <h2>Case Timeline</h2>
+      <div class="filter">
+        <label for="timelineFilter">Filter by Status: </label>
+        <select id="timelineFilter" onchange="filterTimeline()">
+          <option value="all">All</option>
+          <option value="reported">Reported</option>
+          <option value="assigned">Assigned</option>
+          <option value="under investigation">Under investigation</option>
+          <option value="updated">Updated</option>
+          <option value="closed">Closed</option>
+        </select>
+      </div>
+      <div class="timeline">
+        <ul id="timelineList">
+          <li data-type="reported">Case Reported: Jan 1, 2025</li>
+          <li data-type="assigned">Case Assigned: Jan 3, 2025</li>
+          <li data-type="updated">Status Updated: Jan 5, 2025</li>
+          <li data-type="under investigation"> Status Under Investigation: Jan 7, 2025</li>
+          <li data-type="closed">Case Closed: Jan 10, 2025</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="reportsSection" style="display: none;">
+      <h2>Reports & Statistics</h2>
+      <div class="chart-grid">
+        <div class="chart-container">
+          <canvas id="statusChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <canvas id="typeChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <canvas id="monthlyChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div id="notificationsSection" style="display: none;">
+      <h2>Notifications</h2>
+      <div class="case-table">
+        <ul>
+          <li>🔔 New case assigned: Case #004</li>
+          <li>🔔 Status update needed for Case #001</li>
+          <li>🔔 Reminder: Complete pending reports</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="profileSection" class="profile-section" style="display: none;">
+      <h2>My Profile</h2>
+      <form id="profileForm" onsubmit="saveProfile(event)">
+        <label>Name:</label>
+        <input type="text" id="officerName" required>
+        <label>Email:</label>
+        <input type="email" id="officerEmail" required>
+        <label>Station:</label>
+        <input type="text" id="officerStation" required>
+        <label>Phone:</label>
+        <input type="text" id="officerPhone" required>
+        <button class="btn" type="submit">Update Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Online Crime Reporting System. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function hideAll() {
+      const sections = ['dashboardOverview','assignedCasesSection','allCasesSection','caseTimelineSection','reportsSection','notificationsSection','profileSection'];
+      sections.forEach(id => document.getElementById(id).style.display = 'none');
+    }
+
+    function showDashboard() { hideAll(); document.getElementById('dashboardOverview').style.display = 'block'; }
+    function showAssignedCases() { hideAll(); document.getElementById('assignedCasesSection').style.display = 'block'; }
+    function showAllCases() { hideAll(); document.getElementById('allCasesSection').style.display = 'block'; }
+    function showCaseTimeline() { hideAll(); document.getElementById('caseTimelineSection').style.display = 'block'; }
+    function showNotifications() { hideAll(); document.getElementById('notificationsSection').style.display = 'block'; }
+    function showReports() {
+      hideAll();
+      document.getElementById('reportsSection').style.display = 'block';
+      renderCharts();
+    }
+    function showProfile() {
+      hideAll();
+      document.getElementById('profileSection').style.display = 'block';
+      const profile = JSON.parse(localStorage.getItem('officerProfile')) || {};
+      document.getElementById('officerName').value = profile.name || '';
+      document.getElementById('officerEmail').value = profile.email || '';
+      document.getElementById('officerStation').value = profile.station || '';
+      document.getElementById('officerPhone').value = profile.phone || '';
+    }
+
+    function updateNotificationUI() {
+    const notifications = JSON.parse(localStorage.getItem('officerNotifications')) || [];
+    const notificationList = document.querySelector('#notificationsSection ul');
+    const badge = document.getElementById('notificationCount');
+
+    // Clear the current list
+    notificationList.innerHTML = '';
+
+    // Re-populate the list
+    notifications.forEach(notification => {
+      const item = document.createElement('li');
+      item.textContent = notification;
+      notificationList.appendChild(item);
+    });
+
+    // Update badge
+    if (notifications.length > 0) {
+      badge.textContent = notifications.length;
+      badge.style.display = 'inline-block';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+
+  function saveProfile(event) {
+    event.preventDefault();
+
+    // Get form data
+    const profile = {
+      name: document.getElementById('officerName').value,
+      email: document.getElementById('officerEmail').value,
+      station: document.getElementById('officerStation').value,
+      phone: document.getElementById('officerPhone').value
+    };
+
+    // Save profile to localStorage
+    localStorage.setItem('officerProfile', JSON.stringify(profile));
+
+    // Create new notification
+    const notificationText = '✅ Profile details updated successfully.'
+    const notificationList = document.querySelector('#notificationsSection ul');
+    const newNotification = document.createElement('li');
+    newNotification.textContent = notificationText;
+    notificationList.insertBefore(newNotification, notificationList.firstChild); // Add on top
+
+    // Store notifications in localStorage for persistence
+    let allNotifications = JSON.parse(localStorage.getItem('officerNotifications')) || [];
+    allNotifications.unshift(notificationText);
+    localStorage.setItem('officerNotifications', JSON.stringify(allNotifications));
+
+    // Update the notification count badge
+    const notificationCount = document.getElementById('notificationCount');
+    notificationCount.textContent = allNotifications.length;
+    notificationCount.style.display = 'inline-block';
+
+    // Show alert to the user and then redirectp
+    alert('🔔 Profile updated successfully!');
+    setTimeout(() => {
+      window.location.href = 'police dashboard.html'; // Redirect to your dashboard
+    }, 500);
+  }
+
+  window.onload = function () {
+    // Pre-fill form if data exists in localStorage
+    const storedProfile = JSON.parse(localStorage.getItem('officerProfile'));
+    if (storedProfile) {
+      document.getElementById('officerName').value = storedProfile.name;
+      document.getElementById('officerEmail').value = storedProfile.email;
+      document.getElementById('officerStation').value = storedProfile.station;
+      document.getElementById('officerPhone').value = storedProfile.phone;
+    }
+
+    // Load notifications UI when page loads
+    updateNotificationUI();
+  };
+
+    function renderCharts() {
+      new Chart(document.getElementById('statusChart').getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Pending', 'In Progress', 'Closed'],
+          datasets: [{ data: [30, 60, 30], backgroundColor: ['#ffc107', '#007bff', '#28a745'] }]
+        },
+        options: { plugins: { legend: { position: 'bottom' }, title: { display: true, text: 'Case Status Distribution' } } }
+      });
+
+      new Chart(document.getElementById('typeChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Robbery', 'Assault', 'Burglary'],
+          datasets: [{ label: 'Cases by Type', data: [20, 15, 10], backgroundColor: '#007bff' }]
+        },
+        options: { plugins: { title: { display: true, text: 'Crime Types' } } }
+      });
+
+      new Chart(document.getElementById('monthlyChart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr'],
+          datasets: [{ label: 'Cases Per Month', data: [10, 20, 15, 30], borderColor: '#28a745', tension: 0.3, fill: false }]
+        },
+        options: { plugins: { title: { display: true, text: 'Monthly Case Trends' } } }
+      });
+    }
+
+    function filterTimeline() {
+      const filter = document.getElementById('timelineFilter').value;
+      document.querySelectorAll('#timelineList li').forEach(li => {
+        li.style.display = (filter === 'all' || li.dataset.type === filter) ? 'list-item' : 'none';
+      });
+    }
+
+    function logout() {
+      if (confirm("Are you sure you want to log out?")) {
+        localStorage.removeItem('officerProfile');
+        window.location.href = "/index.html"; // ✅ Update if your homepage is different
+      }
+    }
+
+    showDashboard(); // Default view
+  </script>
+</body>
+</html>

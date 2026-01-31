@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Edit Crime Report</h2>
+
+    {% if request.user == report.reporter or request.user.is_staff %}
+        <div class="card mt-4 shadow-sm">
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="crime_type" class="form-label">Crime Type</label>
+                        <select name="crime_type" id="crime_type" class="form-control" required>
+                            <option value="theft" {% if report.crime_type == "theft" %}selected{% endif %}>Theft</option>
+                            <option value="assault" {% if report.crime_type == "assault" %}selected{% endif %}>Assault</option>
+                            <option value="vandalism" {% if report.crime_type == "vandalism" %}selected{% endif %}>Vandalism</option>
+                            <option value="fraud" {% if report.crime_type == "fraud" %}selected{% endif %}>Fraud</option>
+                            <option value="cybercrime" {% if report.crime_type == "cybercrime" %}selected{% endif %}>Cybercrime</option>
+                            <option value="other" {% if report.crime_type == "other" %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea name="description" id="description" class="form-control" rows="4" required>{{ report.description }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" name="location" id="location" class="form-control" value="{{ report.location }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="date_time" class="form-label">Date & Time</label>
+                        <input type="datetime-local" name="date_time" id="date_time" class="form-control" value="{{ report.date_time|date:'Y-m-d\TH:i' }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="evidence" class="form-label">Upload New Evidence (Optional)</label>
+                        <input type="file" name="evidence" id="evidence" class="form-control">
+                        {% if report.evidence %}
+                            <p>Current File: <a href="{{ report.evidence.url }}" target="_blank">View Evidence</a></p>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Update Report</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <a href="{% url 'crime_report_detail' report.id %}" class="btn btn-secondary">Cancel</a>
+            <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">Delete Report</button>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteModalLabel">Confirm Delete</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        Are you sure you want to delete this crime report? This action cannot be undone.
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <form method="POST" action="{% url 'delete_crime_report' report.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="alert alert-danger text-center" role="alert">
+            You are not authorized to edit this report.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+

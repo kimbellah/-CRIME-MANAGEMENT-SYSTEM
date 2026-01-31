@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Case Details</h2>
+    
+    <div class="card shadow-lg p-4">
+        <h4>Case ID: {{ case.id }}</h4>
+        <p><strong>Crime Type:</strong> {{ case.report.crime_type }}</p>
+        <p><strong>Assigned Officer:</strong> {{ case.assigned_to.username }}</p>
+        <p><strong>Status:</strong> 
+            {% if case.status == "assigned" %}
+                <span class="badge bg-warning text-dark">Assigned</span>
+            {% elif case.status == "in_progress" %}
+                <span class="badge bg-primary">In Progress</span>
+            {% else %}
+                <span class="badge bg-success">Resolved</span>
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="card shadow-sm p-4 mt-3">
+        <h4>Crime Report Details</h4>
+        <p><strong>Location:</strong> {{ case.report.location }}</p>
+        <p><strong>Date & Time:</strong> {{ case.report.date_time }}</p>
+        <p><strong>Description:</strong> {{ case.report.description }}</p>
+        <p><strong>Reporter:</strong> {{ case.report.reporter.username }}</p>
+    </div>
+
+    {% if user.is_authenticated and user.role == "police" %}
+    <div class="mt-4">
+        <form method="POST" action="{% url 'update_case_status' case.id %}">
+            {% csrf_token %}
+            <label for="status">Update Case Status:</label>
+            <select name="status" class="form-select w-25">
+                <option value="in_progress" {% if case.status == "in_progress" %}selected{% endif %}>In Progress</option>
+                <option value="resolved" {% if case.status == "resolved" %}selected{% endif %}>Resolved</option>
+            </select>
+            <button type="submit" class="btn btn-success mt-2">Update</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{% url 'case_list' %}" class="btn btn-secondary">Back to Case List</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{
+    "python.analysis.extraPaths": [
+        "./backend",  
+        "C:/Users/purity/venvv/Lib/site-packages"
+    ]
+}

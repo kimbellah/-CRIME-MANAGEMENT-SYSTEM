@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+     <!-- Sidebar Toggle -->
+  <div class="toggle-btn" onclick="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2>Welcome, <span id="username-display">{{ full_name }}</span></h2>
+    <button class="toggle-theme" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+    <button onclick="showSection('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</button>
+    <button onclick="showSection('report')"><i class="fas fa-file-alt"></i> Report Crime</button>
+    <button onclick="showSection('cases')"><i class="fas fa-clipboard-list"></i> My Cases</button>
+    <button onclick="showSection('stats')"><i class="fas fa-chart-bar"></i> Crime Statistics</button>
+    <button onclick="showSection('profile')"><i class="fas fa-user"></i> My Profile</button>
+    <button onclick="showSection('notifications')"><i class="fas fa-bell"></i> Notifications</button>
+    <a href="#" id="notif-count" class="list-group-item list-group-item-action bg-light">
+      <i class="fas fa-bell"></i> Notifications <span class="badge badge-danger" style="margin-left: 5px;">0</span>
+    </a>    
+    <button onclick="showSection('support')"><i class="fas fa-question-circle"></i> FAQs & Support</button>
+    <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div id="dashboard" class="section active">
+      <h2>Dashboard Overview</h2>
+      <div class="card-container">
+        <div class="widget">
+          <h3>Total Reports</h3>
+          <p id="total-reports">8</p>
+          <a href="#">View All</a>
+        </div>
+        <div class="widget">
+          <h3>Pending Cases</h3>
+          <p id="pending-cases">3</p>
+          <a href="#">View Pending</a>
+        </div>
+        <div class="widget">
+          <h3>Investigating</h3>
+          <p id="investigating-cases">3</p>
+          <a href="#">View Investigations</a>
+        </div>
+        <div class="widget">
+          <h3>Closed Cases</h3>
+          <p id="closed-cases">2</p>
+          <a href="#">View Closed Cases</a>
+        </div>
+        <div class="widget">
+          <h3>Notifications</h3>
+          <p id="notif-count">0</p>
+          <a href="#">View Notifications</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="report" class="section">
+      <h2>Report a Crime</h2>
+      <div class="widget">
+        <form id="crimeForm">
+          <label>Crime Type:</label>
+          <select required id="crimeType">
+            <option value="">Select a crime type</option>
+            <option value="Robbery">Robbery</option>
+            <option value="Murder">Murder</option>
+            <option value="Theft">Theft</option>
+            <option value="Assault">Assault</option>
+            <option value="Vandalism">Vandalism</option>
+            <option value="Fraud">Fraud</option>
+            <option value="Cybercrime">Cybercrime</option>
+            <option value="Kidnapping">Kidnapping</option>
+            <option value="Domestic Violence">Domestic Violence</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label>Description:</label>
+          <textarea id="description" required></textarea>
+
+          <label>Location:</label>
+          <input type="text" id="location" required />
+
+          <label for="datetime-picker">Select date and time:</label>
+          <input type="datetime-local" id="datetime-picker" name="datetime">
+
+          <label>Upload Evidence (Optional):</label>
+          <input type="file" id="evidence" />
+
+          <h3>Witness Details</h3>
+          <label>Name:</label>
+          <input type="text" id="witnessName" />
+          <label>ID Number:</label>
+          <input type="text" id="witnessID" />
+          <label>Phone:</label>
+          <input type="tel" id="witnessPhone" />
+          <label>Address:</label>
+          <input type="text" id="witnessAddress" />
+
+          <h3>Your Details</h3>
+          <label>Full Name:</label>
+          <input type="text" id="reporterName" required />
+          <label>ID Number:</label>
+          <input type="text" id="reporterID" required />
+          <label>Phone:</label>
+          <input type="tel" id="reporterPhone" required />
+          <label>Address:</label>
+          <input type="text" id="reporterAddress" required />
+
+          <button type="submit"><i class="fas fa-paper-plane"></i> Submit Report</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="cases" class="section">
+      <h2>My Cases</h2>
+      <div class="widget">
+        <p>Track and view your reported cases here. View case status, details, and more.</p>
+        <a href="cases.html">View My Cases</a>
+      </div>
+    </div>
+
+    <div id="stats" class="section">
+      <h2>Crime Statistics</h2>
+      <div class="widget">
+        <canvas id="crimeChart"></canvas>
+      </div>
+    </div>
+
+    <div id="profile" class="section">
+      <div class="profile-container">
+        <h2>Edit Profile</h2>
+        <form id="edit-profile-form">
+          <input type="text" placeholder="First Name" name="firstName" required>
+          <input type="text" placeholder="Last Name" name="lastName" required>
+          <input type="text" placeholder="Username" name="username" required>
+          <input type="email" placeholder="Email" name="email" required>
+          <input type="tel" placeholder="Phone Number" name="phone" required>
+          <textarea placeholder="Address" name="address" required></textarea>
+          <button type="submit"><i class="fas fa-save"></i> Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="notifications" class="section">
+      <h2>Notifications</h2>
+      <div class="widget">
+        <p>View all your notifications here.</p>
+        <a href="notifications.html" class="view-all-link">See All Notifications</a>
+    
+        <!-- Notification Dropdown -->
+        <div id="notif-dropdown" class="notif-dropdown" aria-label="New Notifications">
+          <strong>New Notifications</strong>
+          <ul id="notif-list" class="notif-list"></ul>
+        </div>
+      </div>
+    </div>
+</body>
+</html>

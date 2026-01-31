@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs & Support</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    header {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 15px 30px;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+      flex: 1;
+    }
+
+    .widget {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .widget a {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      color: #3498db;
+      font-weight: bold;
+    }
+
+    .faq-item {
+      background-color: #fff;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .faq-item h3 {
+      color: #2c3e50;
+    }
+
+    .faq-item p {
+      color: #7f8c8d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      color: #e7dcdc;
+      background: #333;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+
+    .back-button {
+      margin-top: 20px;
+      background-color: #2c3e50;
+      padding: 10px 20px;
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .back-button:hover {
+      background-color: #34495e;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <i class="fas fa-question-circle"></i> FAQs & Support
+  </header>
+
+  <div class="container">
+    <!-- FAQs Section -->
+    <div class="faq-item">
+      <h3>How do I report a crime?</h3>
+      <p>To report a crime, go to the 'Report Crime' section in your dashboard and fill in the required details.</p>
+    </div>
+    
+    <div class="faq-item">
+      <h3>How can I track the status of my reported cases?</h3>
+      <p>Under 'My Cases', you can view the status of all your reported cases along with updates.</p>
+    </div>
+    
+    <div class="faq-item">
+      <h3>What should I do if I need immediate assistance?</h3>
+      <p>If you need urgent help, please contact your nearest local authorities immediately.</p>
+    </div>
+
+    <div class="widget">
+      <p>If you need further assistance, please contact support directly.</p>
+      <a href="mailto:puritynafula2004@gmail.com">Contact Support</a>
+    </div>
+
+    <button class="back-button" onclick="window.history.back()">Back to Dashboard</button>
+  </div>
+
+  <footer>
+    <p>© 2025 Online Crime Reporting System. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Assign Case</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <label for="assigned_officer">Select Officer:</label>
+        <select name="assigned_officer" class="form-control">
+            {% for officer in officers %}
+                <option value="{{ officer.id }}">{{ officer.username }}</option>
+            {% endfor %}
+        </select>
+        
+        <button type="submit" class="btn btn-primary mt-3">Assign Case</button>
+    </form>
+    
+    <a href="{% url 'case_list' %}" class="btn btn-secondary mt-3">Back to Cases</a>
+</div>
+{% endblock %}

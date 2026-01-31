@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Crime Reports</h2>
+
+    {% if reports %}
+        <table class="table table-striped mt-4">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Crime Type</th>
+                    <th>Location</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for report in reports %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ report.get_crime_type_display }}</td>
+                    <td>{{ report.location }}</td>
+                    <td>{{ report.date_time|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if report.status == 'pending' %}bg-warning
+                            {% elif report.status == 'under investigation' %}bg-info
+                            {% elif report.status == 'resolved' %}bg-success
+                            {% elif report.status == 'closed' %}bg-secondary
+                            {% endif %}">
+                            {{ report.get_status_display }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{% url 'crime_report_detail' report.id %}" class="btn btn-sm btn-primary">View</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-center text-muted">No crime reports available.</p>
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="{% url 'create_crime_report' %}" class="btn btn-success">Report a Crime</a>
+    </div>
+</div>
+{% endblock %}

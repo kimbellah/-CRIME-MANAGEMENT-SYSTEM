@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Case List</h2>
+
+    <!-- Search & Filter -->
+    <form method="GET" class="d-flex mb-3">
+        <input type="text" name="search" class="form-control me-2" placeholder="Search by case ID or officer" value="{{ request.GET.search }}">
+        <select name="status" class="form-select me-2">
+            <option value="">All Statuses</option>
+            <option value="assigned" {% if request.GET.status == "assigned" %}selected{% endif %}>Assigned</option>
+            <option value="in_progress" {% if request.GET.status == "in_progress" %}selected{% endif %}>In Progress</option>
+            <option value="resolved" {% if request.GET.status == "resolved" %}selected{% endif %}>Resolved</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </form>
+
+    {% if cases %}
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Case ID</th>
+                    <th>Crime Report</th>
+                    <th>Assigned Officer</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for case in cases %}
+                <tr>
+                    <td>{{ case.id }}</td>
+                    <td>{{ case.report.crime_type }}</td>
+                    <td>{{ case.assigned_to.username }}</td>
+                    <td>
+                        {% if case.status == "assigned" %}
+                            <span class="badge bg-warning text-dark">Assigned</span>
+                        {% elif case.status == "in_progress" %}
+                            <span class="badge bg-primary">In Progress</span>
+                        {% else %}
+                            <span class="badge bg-success">Resolved</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'case_detail' case.id %}" class="btn btn-info btn-sm">View</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-info text-center">No cases found.</div>
+    {% endif %}
+</div>
+{% endblock %}

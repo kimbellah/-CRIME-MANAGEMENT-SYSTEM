@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Crime Report Details</h2>
+
+    <div class="card mt-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title text-primary">{{ report.get_crime_type_display }}</h5>
+            <p class="text-muted">Reported by: <strong>{{ report.reporter.username }}</strong> on {{ report.created_at|date:"Y-m-d H:i" }}</p>
+            
+            <hr>
+
+            <p><strong>Location:</strong> {{ report.location }}</p>
+            <p><strong>Date & Time:</strong> {{ report.date_time|date:"Y-m-d H:i" }}</p>
+            <p><strong>Status:</strong> 
+                <span class="badge 
+                    {% if report.status == 'pending' %}bg-warning
+                    {% elif report.status == 'under investigation' %}bg-info
+                    {% elif report.status == 'resolved' %}bg-success
+                    {% elif report.status == 'closed' %}bg-secondary
+                    {% endif %}">
+                    {{ report.get_status_display }}
+                </span>
+            </p>
+
+            <p><strong>Description:</strong></p>
+            <p>{{ report.description }}</p>
+
+            {% if report.victim_name %}
+                <p><strong>Victim Name:</strong> {{ report.victim_name }}</p>
+            {% endif %}
+            
+            {% if report.victim_contact %}
+                <p><strong>Victim Contact:</strong> {{ report.victim_contact }}</p>
+            {% endif %}
+
+            {% if report.witness_name %}
+                <p><strong>Witness Name:</strong> {{ report.witness_name }}</p>
+            {% endif %}
+
+            {% if report.witness_contact %}
+                <p><strong>Witness Contact:</strong> {{ report.witness_contact }}</p>
+            {% endif %}
+
+            {% if report.evidence %}
+                <p><strong>Evidence:</strong> <a href="{{ report.evidence.url }}" target="_blank">View Evidence</a></p>
+            {% endif %}
+
+            <div class="mt-4">
+                <a href="{% url 'crime_reports_list' %}" class="btn btn-secondary">Back to List</a>
+
+                {% if request.user.role == "police" %}
+                    <a href="{% url 'assign_case' report.id %}" class="btn btn-warning">Assign Case</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

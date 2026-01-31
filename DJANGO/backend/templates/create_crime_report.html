@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Report a Crime</h2>
+    
+    <div class="card mt-4 shadow-sm">
+        <div class="card-body">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label for="crime_type" class="form-label">Crime Type</label>
+                    <select name="crime_type" id="crime_type" class="form-control" required>
+                        <option value="" enabled selected>Select a crime type</option>
+                        <option value="Robbery">Robbery</option>
+                        <option value="murder">murder</option>
+                        <option value="theft">Theft</option>
+                        <option value="assault">Assault</option>
+                        <option value="vandalism">Vandalism</option>
+                        <option value="fraud">Fraud</option>
+                        <option value="cybercrime">Cybercrime</option>
+                        <option value="kidnapping">kidnapping</option>
+                        <option value="Domestic Violence">Domestic Violence</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name="description" id="description" class="form-control" rows="4" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" name="location" id="location" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="date_time" class="form-label">Date & Time</label>
+                    <input type="datetime-local" name="date_time" id="date_time" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="victim_name" class="form-label">Victim Name (Optional)</label>
+                    <input type="text" name="victim_name" id="victim_name" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label for="victim_ID_number" class="form-label">Victim ID number (Optional)</label>
+                    <input type="number" name="victim_ID_number" id="victim_ID_number" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label for="victim_contact" class="form-label">Victim Contact (Optional)</label>
+                    <input type="text" name="victim_contact" id="victim_contact" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label for="victim_address" class="form-label">victim_address</label>
+                    <input type="text" name="victim_address" id="victim_address" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label for="witness_name" class="form-label">Witness Name (Optional)</label>
+                    <input type="text" name="witness_name" id="witness_name" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label for="witness_ID_number" class="form-label">Witness ID number (Optional)</label>
+                    <input type="number" name="witness_ID_number" id="witness_ID_number" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label for="witness_contact" class="form-label">Witness Contact (Optional)</label>
+                    <input type="text" name="witness_contact" id="witness_contact" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label for="witness_address" class="form-label">witness address</label>
+                    <input type="text" name="witness_address" id="witness_address" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label for="evidence" class="form-label">Upload Evidence (Optional)</label>
+                    <input type="file" name="evidence" id="evidence" class="form-control">
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Submit Report</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="text-center mt-3">
+        <a href="{% url 'crime_reports_list' %}" class="btn btn-secondary">Back to Reports</a>
+    </div>
+</div>
+
+{% if messages %}
+        <div class="mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} text-center">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
